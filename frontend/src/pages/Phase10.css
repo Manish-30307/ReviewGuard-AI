@@ -1,0 +1,170 @@
+/* Phase 10: final application polish and runtime fallback */
+:root {
+  color-scheme: light;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-text-size-adjust: 100%;
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
+}
+
+html {
+  scroll-behavior: smooth;
+  scrollbar-gutter: stable;
+}
+
+body {
+  min-width: 320px;
+  min-height: 100vh;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible,
+[tabindex]:focus-visible {
+  outline: 3px solid rgba(99, 91, 224, 0.62);
+  outline-offset: 3px;
+}
+
+::selection {
+  color: #fff;
+  background: #5148d9;
+}
+
+.rg-app-loading {
+  display: grid;
+  min-height: 100vh;
+  align-content: center;
+  justify-items: center;
+  gap: 14px;
+  color: var(--text-secondary, #778196);
+  background: var(--surface-page, #f7f8fc);
+  font-size: 13px;
+}
+
+.rg-app-loading-spinner {
+  width: 38px;
+  height: 38px;
+  border: 4px solid rgba(99, 91, 224, 0.15);
+  border-top-color: #6259df;
+  border-radius: 50%;
+  animation: rg-app-spin 0.75s linear infinite;
+}
+
+@keyframes rg-app-spin {
+  to { transform: rotate(360deg); }
+}
+
+.rg-crash-page {
+  display: grid;
+  min-height: 100vh;
+  place-items: center;
+  padding: 24px;
+  color: var(--text-primary, #172033);
+  background: var(--surface-page, #f7f8fc);
+}
+
+.rg-crash-card {
+  width: min(100%, 480px);
+  padding: 34px;
+  border: 1px solid var(--border-default, #e0e4ed);
+  border-radius: 20px;
+  background: var(--surface-card, #fff);
+  box-shadow: 0 18px 60px rgba(22, 32, 55, 0.08);
+}
+
+.rg-crash-icon {
+  display: grid;
+  width: 48px;
+  height: 48px;
+  place-items: center;
+  border-radius: 14px;
+  color: #b7791f;
+  background: rgba(217, 153, 54, 0.13);
+}
+
+.rg-crash-eyebrow {
+  margin: 23px 0 8px;
+  color: var(--text-muted, #929bad);
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1.4px;
+}
+
+.rg-crash-card h1 {
+  margin: 0;
+  color: var(--text-primary, #172033);
+  font-size: 27px;
+  font-weight: 800;
+  letter-spacing: -0.8px;
+}
+
+.rg-crash-description {
+  margin: 12px 0 22px;
+  color: var(--text-secondary, #778196);
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.rg-crash-button {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  padding: 0 16px;
+  border: 0;
+  border-radius: 10px;
+  color: #fff;
+  background: #5148d9;
+  font-size: 12px;
+  font-weight: 750;
+  cursor: pointer;
+}
+
+.rg-crash-details {
+  margin-top: 22px;
+  color: var(--text-secondary, #778196);
+  font-size: 11px;
+}
+
+.rg-crash-details pre {
+  overflow: auto;
+  margin-top: 8px;
+  padding: 12px;
+  border-radius: 8px;
+  color: #b42332;
+  background: rgba(180, 35, 50, 0.07);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+[data-theme="dark"] .rg-crash-card {
+  border-color: var(--border-default, #2b354a);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
+}

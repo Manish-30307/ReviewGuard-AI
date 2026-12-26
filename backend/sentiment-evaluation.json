@@ -1,0 +1,43 @@
+{
+  "model": "nlptown/bert-base-multilingual-uncased-sentiment",
+  "sample_count": 3,
+  "accuracy": 0.6667,
+  "macro_f1": 0.5556,
+  "per_class": {
+    "positive": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "support": 1
+    },
+    "neutral": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "support": 1
+    },
+    "negative": {
+      "precision": 0.5,
+      "recall": 1.0,
+      "f1": 0.6667,
+      "support": 1
+    }
+  },
+  "confusion_matrix": {
+    "positive": {
+      "positive": 1,
+      "neutral": 0,
+      "negative": 0
+    },
+    "neutral": {
+      "positive": 0,
+      "neutral": 0,
+      "negative": 1
+    },
+    "negative": {
+      "positive": 0,
+      "neutral": 0,
+      "negative": 1
+    }
+  }
+}

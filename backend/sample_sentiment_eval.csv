@@ -1,0 +1,4 @@
+text,expected_sentiment
+"The product works perfectly and the battery lasts all day.",positive
+"The camera is blurry and the phone overheats constantly.",negative
+"The package arrived yesterday and the box was blue.",neutral
