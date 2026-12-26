@@ -8,7 +8,7 @@ class Settings(BaseSettings):
     DEBUG: bool = True
     DATABASE_URL: str
     SECRET_KEY: str
-    CORS_ORIGINS: str = "https://review-guard-ai-frontend.vercel.app"
+    CORS_ORIGINS: str = "https://review-guard-ai-tawny.vercel.app"
 
     model_config = SettingsConfigDict(env_file=".env",extra="ignore")
 
